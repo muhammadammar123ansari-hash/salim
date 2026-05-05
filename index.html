@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ammar | Web Developer Portfolio</title>
+
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body{
+      background: #070707;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar{
+      width: 10px;
+    }
+    ::-webkit-scrollbar-thumb{
+      background: linear-gradient(to bottom, #00f5ff, #ff00ff);
+      border-radius: 10px;
+    }
+
+    /* Navbar */
+    nav{
+      width: 100%;
+      padding: 15px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0,0,0,0.6);
+      position: fixed;
+      top: 0;
+      z-index: 999;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    nav h2{
+      font-size: 22px;
+      color: #00f5ff;
+      text-shadow: 0px 0px 10px #00f5ff;
+      font-weight: 800;
+    }
+
+    nav ul{
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a{
+      text-decoration: none;
+      color: white;
+      font-size: 15px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover{
+      color: #ff00ff;
+      text-shadow: 0px 0px 10px #ff00ff;
+    }
+
+    /* Hero Section */
+    .hero{
+      width: 100%;
+      height: 100vh;
+      padding: 120px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: radial-gradient(circle at top, rgba(0,245,255,0.18), transparent),
+                  radial-gradient(circle at bottom, rgba(255,0,255,0.18), transparent);
+      position: relative;
+    }
+
+    .hero-text{
+      width: 55%;
+      animation: fadeInLeft 1.5s ease;
+    }
+
+    .hero-text h1{
+      font-size: 55px;
+      font-weight: 900;
+      line-height: 1.2;
+      background: linear-gradient(to right, #00f5ff, #ff00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-text h3{
+      margin-top: 10px;
+      font-size: 22px;
+      color: #fff;
+    }
+
+    .hero-text p{
+      margin-top: 15px;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #dcdcdc;
+    }
+
+    .buttons{
+      margin-top: 25px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn{
+      padding: 12px 25px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      transition: 0.4s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary{
+      background: linear-gradient(to right, #00f5ff, #ff00ff);
+      color: black;
+      box-shadow: 0px 0px 15px rgba(0,245,255,0.4);
+    }
+
+    .btn-primary:hover{
+      transform: scale(1.08);
+      box-shadow: 0px 0px 25px rgba(255,0,255,0.8);
+    }
+
+    .btn-outline{
+      border: 2px solid #00f5ff;
+      color: white;
+      background: transparent;
+    }
+
+    .btn-outline:hover{
+      background: #00f5ff;
+      color: black;
+      transform: scale(1.08);
+      box-shadow: 0px 0px 20px rgba(0,245,255,0.6);
+    }
+
+    /* Hero Image */
+    .hero-img{
+      width: 40%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeInRight 1.5s ease;
+    }
+
+    .circle{
+      width: 330px;
+      height: 330px;
+      border-radius: 50%;
+      background: linear-gradient(to right, #00f5ff, #ff00ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0px 0px 60px rgba(0,245,255,0.4);
+      position: relative;
+      animation: float 3s infinite ease-in-out;
+    }
+
+    .circle::after{
+      content: "";
+      width: 295px;
+      height: 295px;
+      border-radius: 50%;
+      background: #070707;
+      position: absolute;
+    }
+
+    .circle span{
+      position: relative;
+      font-size: 70px;
+      font-weight: 900;
+      background: linear-gradient(to right, #00f5ff, #ff00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      z-index: 2;
+    }
+
+    /* Section */
+    section{
+      padding: 90px 8%;
+    }
+
+    .title{
+      text-align: center;
+      font-size: 38px;
+      font-weight: 900;
+      margin-bottom: 50px;
+      background: linear-gradient(to right, #00f5ff, #ff00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Cards */
+    .services{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card{
+      background: rgba(255,255,255,0.05);
+      padding: 25px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0px 0px 20px rgba(0,0,0,0.6);
+      transition: 0.4s;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .card.show{
+      opacity: 1;
+      transform: translateY(0);
+      transition: 0.7s;
+    }
+
+    .card:hover{
+      transform: scale(1.06);
+      box-shadow: 0px 0px 35px rgba(0,245,255,0.4);
+      border: 1px solid rgba(0,245,255,0.5);
+    }
+
+    .card h3{
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #00f5ff;
+    }
+
+    .card p{
+      font-size: 14px;
+      color: #dcdcdc;
+      line-height: 1.6;
+    }
+
+    /* About Section */
+    .about{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .about-img{
+      flex: 1;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .about-img.show{
+      opacity: 1;
+      transform: translateY(0);
+      transition: 1s;
+    }
+
+    .about-img img{
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 4px solid #00f5ff;
+      box-shadow: 0px 0px 40px rgba(0,245,255,0.4);
+      object-fit: cover;
+    }
+
+    .about-text{
+      flex: 2;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .about-text.show{
+      opacity: 1;
+      transform: translateY(0);
+      transition: 1s;
+    }
+
+    .about-text h2{
+      font-size: 30px;
+      color: #ff00ff;
+      margin-bottom: 10px;
+    }
+
+    .about-text p{
+      font-size: 15px;
+      color: #dcdcdc;
+      line-height: 1.8;
+    }
+
+    /* Projects */
+    .projects{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .project-box{
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+      transition: 0.4s;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .project-box.show{
+      opacity: 1;
+      transform: translateY(0);
+      transition: 0.8s;
+    }
+
+    .project-box:hover{
+      transform: scale(1.05);
+      box-shadow: 0px 0px 35px rgba(255,0,255,0.4);
+    }
+
+    .project-box img{
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+    }
+
+    .project-box div{
+      padding: 18px;
+    }
+
+    .project-box h3{
+      color: #00f5ff;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .project-box p{
+      font-size: 14px;
+      color: #dcdcdc;
+      line-height: 1.6;
+    }
+
+    /* Pricing */
+    .pricing{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .price-card{
+      padding: 25px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+      transition: 0.4s;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .price-card.show{
+      opacity: 1;
+      transform: translateY(0);
+      transition: 0.8s;
+    }
+
+    .price-card:hover{
+      transform: scale(1.07);
+      box-shadow: 0px 0px 35px rgba(0,245,255,0.4);
+    }
+
+    .price-card h3{
+      font-size: 20px;
+      color: #ff00ff;
+    }
+
+    .price-card h1{
+      font-size: 35px;
+      margin: 10px 0;
+      color: #00f5ff;
+    }
+
+    .price-card ul{
+      list-style: none;
+      margin-top: 15px;
+      color: #dcdcdc;
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    /* Contact */
+    .contact-box{
+      text-align: center;
+      padding: 40px;
+      border-radius: 25px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0px 0px 25px rgba(0,0,0,0.6);
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .contact-box.show{
+      opacity: 1;
+      transform: translateY(0);
+      transition: 0.8s;
+    }
+
+    .contact-box h2{
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #ff00ff;
+      font-weight: 900;
+    }
+
+    .whatsapp-number{
+      margin-top: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #00f5ff;
+      text-shadow: 0px 0px 10px rgba(0,245,255,0.7);
+    }
+
+    .whatsapp-btn{
+      margin-top: 20px;
+      display: inline-block;
+      padding: 14px 30px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 15px;
+      background: linear-gradient(to right, #25D366, #00ff88);
+      color: black;
+      text-decoration: none;
+      transition: 0.4s;
+      box-shadow: 0px 0px 20px rgba(37,211,102,0.5);
+    }
+
+    .whatsapp-btn:hover{
+      transform: scale(1.1);
+      box-shadow: 0px 0px 35px rgba(37,211,102,0.9);
+    }
+
+    /* Contact Form */
+    form{
+      margin-top: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    form input, form textarea{
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      background: rgba(255,255,255,0.07);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    form textarea{
+      resize: none;
+      height: 120px;
+    }
+
+    form button{
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(to right, #00f5ff, #ff00ff);
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.4s;
+    }
+
+    form button:hover{
+      transform: scale(1.05);
+      box-shadow: 0px 0px 20px rgba(255,0,255,0.6);
+    }
+
+    /* Footer */
+    footer{
+      text-align: center;
+      padding: 20px;
+      background: rgba(0,0,0,0.7);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    /* Animations */
+    @keyframes fadeInLeft{
+      from{opacity: 0; transform: translateX(-60px);}
+      to{opacity: 1; transform: translateX(0);}
+    }
+
+    @keyframes fadeInRight{
+      from{opacity: 0; transform: translateX(60px);}
+      to{opacity: 1; transform: translateX(0);}
+    }
+
+    @keyframes float{
+      0%,100%{transform: translateY(0);}
+      50%{transform: translateY(-15px);}
+    }
+
+    /* Responsive */
+    @media(max-width: 900px){
+      .hero{
+        flex-direction: column;
+        text-align: center;
+        height: auto;
+        padding-top: 150px;
+      }
+
+      .hero-text{
+        width: 100%;
+      }
+
+      .hero-img{
+        width: 100%;
+        margin-top: 40px;
+      }
+
+      nav ul{
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h2>Ammar Web Developer</h2>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero" id="home">
+    <div class="hero-text">
+      <h1>Hello, I’m Ammar</h1>
+      <h3>Professional Website Developer</h3>
+      <p>
+        I create modern, colorful and responsive websites for businesses, shops, schools, and personal portfolios.
+        If you want a premium website with stylish design and animations, contact me today.
+      </p>
+
+      <div class="buttons">
+        <a class="btn btn-primary" href="#contact">Hire Me Now</a>
+        <a class="btn btn-outline" href="#projects">See My Work</a>
+      </div>
+    </div>
+
+    <div class="hero-img">
+      <div class="circle">
+        <span>AW</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section id="about">
+    <h2 class="title">About Me</h2>
+
+    <div class="about">
+      <div class="about-img">
+        <img src="https://i.ibb.co/7zQmJkL/user.png" alt="My Photo">
+      </div>
+
+      <div class="about-text">
+        <h2>I'm a Creative Website Developer</h2>
+        <p>
+          I build professional websites with modern UI design, animations, and responsive layouts.
+          I can create websites for business, online stores, schools, tuition centers, restaurants,
+          portfolios and many more. My goal is to deliver a premium website that helps you grow your business online.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <h2 class="title">My Services</h2>
+
+    <div class="services">
+      <div class="card">
+        <h3>Business Website</h3>
+        <p>I create professional business websites with modern design and animations.</p>
+      </div>
+
+      <div class="card">
+        <h3>E-Commerce Store</h3>
+        <p>I build online stores with products, categories and attractive UI.</p>
+      </div>
+
+      <div class="card">
+        <h3>Portfolio Website</h3>
+        <p>I create premium portfolio websites for freelancers and professionals.</p>
+      </div>
+
+      <div class="card">
+        <h3>School / Tuition Website</h3>
+        <p>I build school & tuition websites with forms, gallery and contact details.</p>
+      </div>
+
+      <div class="card">
+        <h3>Landing Page</h3>
+        <p>I design landing pages for ads, marketing and online promotions.</p>
+      </div>
+
+      <div class="card">
+        <h3>Animations + Modern UI</h3>
+        <p>I add premium animations, hover effects and stylish layouts.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2 class="title">My Projects</h2>
+
+    <div class="projects">
+      <div class="project-box">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=60" alt="">
+        <div>
+          <h3>Business Website</h3>
+          <p>Modern business website design with responsive layout and animations.</p>
+        </div>
+      </div>
+
+      <div class="project-box">
+        <img src="https://images.unsplash.com/photo-1519337265831-281ec6cc8514?auto=format&fit=crop&w=800&q=60" alt="">
+        <div>
+          <h3>Online Store</h3>
+          <p>E-commerce website with product cards, cart system and stylish UI.</p>
+        </div>
+      </div>
+
+      <div class="project-box">
+        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=800&q=60" alt="">
+        <div>
+          <h3>Tuition Website</h3>
+          <p>Tuition and school website with admission form and professional design.</p>
+        </div>
+      </div>
+
+      <div class="project-box">
+        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=60" alt="">
+        <div>
+          <h3>Portfolio Website</h3>
+          <p>Personal portfolio with services, contact section and premium animations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <h2 class="title">Pricing Plans</h2>
+
+    <div class="pricing">
+      <div class="price-card">
+        <h3>Basic Website</h3>
+        <h1>Rs 5,000</h1>
+        <ul>
+          <li>✔ 1-3 Pages</li>
+          <li>✔ Responsive Design</li>
+          <li>✔ Simple Animations</li>
+          <li>✔ Contact Section</li>
+        </ul>
+      </div>
+
+      <div class="price-card">
+        <h3>Standard Website</h3>
+        <h1>Rs 10,000</h1>
+        <ul>
+          <li>✔ 4-6 Pages</li>
+          <li>✔ Premium Design</li>
+          <li>✔ Smooth Animations</li>
+          <li>✔ WhatsApp Button</li>
+        </ul>
+      </div>
+
+      <div class="price-card">
+        <h3>Advanced Website</h3>
+        <h1>Rs 20,000+</h1>
+        <ul>
+          <li>✔ Full Website</li>
+          <li>✔ Custom Design</li>
+          <li>✔ E-Commerce Store</li>
+          <li>✔ Full Support</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2 class="title">Contact Me</h2>
+
+    <div class="contact-box">
+      <h2>Let’s Build Your Website Today!</h2>
+
+      <p style="color:#dcdcdc; font-size:15px; margin-top:10px;">
+        Contact me on WhatsApp or send me a message through the form below.
+      </p>
+
+      <div class="whatsapp-number">WhatsApp: 03158949354</div>
+
+      <a class="whatsapp-btn" target="_blank"
+        href="https://wa.me/923158949354?text=Hello%20Ammar!%20I%20need%20a%20professional%20website.%20Please%20tell%20me%20your%20charges.">
+        Chat on WhatsApp
+      </a>
+
+      <!-- Contact Form -->
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2026 Ammar Web Developer | All Rights Reserved
+  </footer>
+
+  <script>
+    // Scroll animation
+    const cards = document.querySelectorAll(".card");
+    const projectBoxes = document.querySelectorAll(".project-box");
+    const priceCards = document.querySelectorAll(".price-card");
+    const aboutImg = document.querySelector(".about-img");
+    const aboutText = document.querySelector(".about-text");
+    const contactBox = document.querySelector(".contact-box");
+
+    window.addEventListener("scroll", () => {
+      let triggerPoint = window.innerHeight - 120;
+
+      cards.forEach(card => {
+        if(card.getBoundingClientRect().top < triggerPoint){
+          card.classList.add("show");
+        }
+      });
+
+      projectBoxes.forEach(box => {
+        if(box.getBoundingClientRect().top < triggerPoint){
+          box.classList.add("show");
+        }
+      });
+
+      priceCards.forEach(price => {
+        if(price.getBoundingClientRect().top < triggerPoint){
+          price.classList.add("show");
+        }
+      });
+
+      if(aboutImg.getBoundingClientRect().top < triggerPoint){
+        aboutImg.classList.add("show");
+      }
+
+      if(aboutText.getBoundingClientRect().top < triggerPoint){
+        aboutText.classList.add("show");
+      }
+
+      if(contactBox.getBoundingClientRect().top < triggerPoint){
+        contactBox.classList.add("show");
+      }
+    });
+
+    // Form message alert
+    document.querySelector("form").addEventListener("submit", function(e){
+      e.preventDefault();
+      alert("Thank you! Your message has been sent successfully.");
+    });
+  </script>
+
+</body>
+</html>
